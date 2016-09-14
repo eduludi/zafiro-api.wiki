@@ -44,4 +44,4 @@ Blocks must have one of these statuses:
 
 ## Data Model
 
-![Zafiro data model](zafiro-api.svg)
+![Zafiro data model](https://github.com/eduludi/zafiro-api/blob/master/docs/data-model/zafiro-api.svg)
