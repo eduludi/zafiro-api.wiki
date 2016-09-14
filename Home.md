@@ -42,6 +42,6 @@ Blocks must have one of these statuses:
 - If they can manage users, they can grant the same access they have to these users.
 - Some users may have the ability to make content public, and others only can work on content but this content is not going to be available until it's published by someone in the first group.
 
-## Model structure
+## Data Model
 
-TODO
+![Zafiro data model](zafiro-api.svg)
