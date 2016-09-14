@@ -43,5 +43,4 @@ Blocks must have one of these statuses:
 - Some users may have the ability to make content public, and others only can work on content but this content is not going to be available until it's published by someone in the first group.
 
 ## Data Model
-
-![Zafiro data model](https://raw.githubusercontent.com/eduludi/zafiro-api/master/docs/data-model/zafiro-api.svg)
+![Zafiro Data Model](https://github.com/eduludi/zafiro-api/blob/master/docs/data-model/zafiro-api.png)
