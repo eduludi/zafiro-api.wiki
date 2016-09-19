@@ -4,9 +4,9 @@ Zafiro is an API-first Content Management System (CMS). More than a monolithic s
 
 So far, it's suite of three REST APIs: 
 
-* **[Content Management API](content-managment-api)**: It's the core API to allow editors to manage their contents. 
-* **[Content Delivery API](content-delivery-api)**: Exposes the public contents to the world.
-* **[Content Preview API](content-preview-api)**: Like Delivery API, but also displays unpublished contents to editors.
+* **[Content Management API](content-managment-api)**: It's the core API to allow editors to manage their content.
+* **[Content Delivery API](content-delivery-api)**: Exposes the public content to the world.
+* **[Content Preview API](content-preview-api)**: Like Delivery API, but also displays unpublished content to editors.
 
 ## Base Concepts
 
@@ -34,7 +34,7 @@ Containers should only have a parent page, but not sub-containers.
 Blocks must have one of these statuses: 
 
 - **`Draft`**: editor started working on the content, but is not finished yet.
-- **`Review`**: editor did finish working, but has no permission to publish and needs from another user to review his work (this user will publish the content)
+- **`Review`**: editor did finish working, but has no permission to publish and needs another user to review his work (reviewer will publish the content)
 - **`Published`**: content is public and ready to consume. 
 - **`Archived`**: content is public, but marked as an old one.
 - **`Deleted`**: content is in the trash can.
@@ -42,21 +42,21 @@ Blocks must have one of these statuses:
 ## Users
 
 - Can have access to one or more points in the structure.
-- If they can manage users, they can grant the same access they have to these users.
-- Some users may have the ability to make content public, and others only can work on content but this content is not going to be available until it's published by someone in the first group.
+- If they can manage users, they can grant the same access they have to other users.
+- Some users may have the ability to make content public. Other users can only work on content, but this content must be reviewed and published by someone in the first group.
 
 ## Extensions
 
-As the core only stores only website's structure, contents are managed by extensions. These extensions set up and make available third-party APIs, and their endpoints, to the system.
+As the core only stores the website's structure, content is managed by extensions. These extensions set up and make available third-party APIs, and their endpoints, to the system.
 
 #### Example 
 
-An **blog** extension registers:
+A **blog** extension registers:
 
-* A **`ApiSource`** called `BlogAPI` with API's base url and authentication.
+* An **`ApiSource`** called `BlogAPI` with API's base url and authentication.
 * Three standard REST **`Endpoints`**: `posts`, `authors` and `comments`. They represents the resources available in the `ApiSource`.
 
-Once this has been setup, editors can choose these endpoints as data sources for their pages's containers. For example, if they want to display a list of post, they choose the endpoint `posts` and configure the block with API's parameters to get the list as they need (sort, limit, order, etc, pagination, etc).
+Once this has been setup, editors can choose these endpoints as data sources for their pages's containers. For example, if they want to display a list of post, they choose the endpoint `posts` and configure the block with the API's parameters to get the list as they need (sort, limit, order, etc, pagination, etc).
 
 ## Data Model
 
